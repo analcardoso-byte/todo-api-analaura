@@ -52,10 +52,10 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 ![Quadro no fim do Sprint 2](docs/sprint2-final.png)
 
-**Placar do `npm run conferir`:** Sprint 1: _(preencher)_ de 14 · Sprint 2: _(preencher)_ de 8 · Bônus: _(preencher)_ de 5
+**Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Sprint 2: 8 de 8 · Bônus: 5 de 5
 
 ## Reflexão final
 
-- **O que aprendi:** _(preencher)_
-- **O que foi mais difícil:** _(preencher)_
-- **O que eu faria diferente:** _(preencher)_
+- **O que aprendi:** Aprendi novos comandos no github e novas formas de tipos de erros, e de códigos.
+- **O que foi mais difícil:** Adicionar os códigos sem conseguir conferir o que se estava certo ou errado, e ão conseguir fazer cada passo a passo com o github.
+- **O que eu faria diferente:** Nada.
