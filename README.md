@@ -42,7 +42,7 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 # Acompanhamento do projeto
 
 
-## Sprint 1 — Tarefas
+## Sprint 1 — Tarefas e Construção da API
 
 **Quadro no início:**
 
