@@ -59,4 +59,8 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 - **O que aprendi:** Aprendi novos comandos no github e novas formas de tipos de erros, e de códigos.
 - **O que foi mais difícil:** Adicionar os códigos sem conseguir conferir o que se estava certo ou errado, e ão conseguir fazer cada passo a passo com o github.
+<<<<<<< HEAD
 - **O que eu faria diferente:** nada.
+=======
+- **O que eu faria diferente:** Nada.
+>>>>>>> 7824e87d9b385a1c3bfcc76d87c913cb650f76f3
