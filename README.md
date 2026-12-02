@@ -16,8 +16,7 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 5. Para conferir a API, em outro terminal: `npm run conferir`.
 ![Print do Servidor rodando](docs/rundevconferir.png)
 
-## Endpoints
-_(Sprint 2: uma linha para cada rota da API)_
+
 ## Endpoints
 
 | Método | Rota | O que faz | Status de sucesso |
