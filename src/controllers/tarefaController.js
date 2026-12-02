@@ -53,7 +53,7 @@ async function atualizarParcial(req, res) {
 }
 
 async function deletar(req, res) {
-  const deletou = await tarefaService.deletarTarefa(req.params.id);
+  const apagou = await tarefaService.deletarTarefa(req.params.id);
   if (!apagou) {
     res.status(404).json({ erro: "Tarefa nao encontrada" });
     return;
@@ -69,4 +69,3 @@ module.exports = {
   atualizarParcial,
   deletar,
 };
-

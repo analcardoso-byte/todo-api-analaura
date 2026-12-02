@@ -1,54 +1,86 @@
-const db = require("../config/db");
+const { db } = require("../config/db");
 
-const PRIORIDADES = ["baixa", "media", "alta"];
-const STATUS = ["a_fazer", "fazendo", "feita"];
+function validarTarefa(dados, obrigatorio = true) {
+  if (!dados) return "Os dados sao obrigatorios";
 
-async function listarTarefas(filtros) {
-  const [linhas] = await db.query("SELECT * FROM tarefas");
-  let resultado = linhas;
+  if (obrigatorio) {
+    if (!dados.titulo) return "O titulo e obrigatorio";
+    if (!dados.prioridade) return "A prioridade e obrigatoria";
+    if (!dados.status) return "O status e obrigatorio";
+  }
+
+  const prioridadesValidas = ["baixa", "media", "alta"];
+  if (dados.prioridade !== undefined && !prioridadesValidas.includes(dados.prioridade)) {
+    return "Prioridade invalida (use: baixa, media ou alta)";
+  }
+
+  const statusValidos = ["a_fazer", "fazendo", "feita"];
+  if (dados.status !== undefined && !statusValidos.includes(dados.status)) {
+    return "Status invalido (use: a_fazer, fazendo ou feita)";
+  }
+
+  return null;
+}
+
+async function listarTarefas(filtros = {}) {
+  let sql =
+    "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id";
+  const condicoes = [];
+  const valores = [];
+
   if (filtros.status) {
-    resultado = resultado.filter((tarefa) => tarefa.status === filtros.status);
+    condicoes.push("tarefas.status = ?");
+    valores.push(filtros.status);
   }
+
   if (filtros.prioridade) {
-    resultado = resultado.filter(
-      (tarefa) => tarefa.prioridade === filtros.prioridade
-    );
+    condicoes.push("tarefas.prioridade = ?");
+    valores.push(filtros.prioridade);
   }
-  return resultado;
+
+  if (condicoes.length > 0) {
+    sql += " WHERE " + condicoes.join(" AND ");
+  }
+
+  const [linhas] = await db.query(sql, valores);
+  return linhas;
 }
 
 async function buscarTarefaPorId(id) {
-  const [linhas] = await db.query( "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id WHERE ________.id = ?", [id]);
-  
-  return linhas;
+  const [linhas] = await db.query(
+    "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id WHERE tarefas.id = ?",
+    [id]
+  );
+  return linhas[0];
 }
 
 async function criarTarefa(dados) {
   const [resultado] = await db.query(
-    "INSERT INTO tarefas (titulo, prioridade, status, categoria_id) VALUES (?, ?, ?, ____)",
-    [dados.titulo, dados.prioridade, dados.status, dados.____________],
+    "INSERT INTO tarefas (titulo, prioridade, status, categoria_id) VALUES (?, ?, ?, ?)",
+    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id || null]
   );
   return await buscarTarefaPorId(resultado.insertId);
 }
 
-
 async function atualizarTarefa(id, dados) {
   const [resultado] = await db.query(
-     "UPDATE tarefas SET titulo = ?, prioridade = ?, status = ?, categoria_id = ? WHERE id = ?",
-    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id, ____]),
+    "UPDATE tarefas SET titulo = ?, prioridade = ?, status = ?, categoria_id = ? WHERE id = ?",
+    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id || null, id]
+  );
   if (resultado.affectedRows === 0) return null;
-  return await buscarTarefaPorId(id);  
+  return await buscarTarefaPorId(id);
 }
 
 async function atualizarParcialTarefa(id, dados) {
   const tarefa = await buscarTarefaPorId(id);
   if (!tarefa) return null;
+
   if (dados.titulo !== undefined) tarefa.titulo = dados.titulo;
   if (dados.prioridade !== undefined) tarefa.prioridade = dados.prioridade;
   if (dados.status !== undefined) tarefa.status = dados.status;
-   if (dados.categoria_id !== undefined) tarefa.categoria_id = dados.categoria_id;
+  if (dados.categoria_id !== undefined) tarefa.categoria_id = dados.categoria_id;
+
   return await atualizarTarefa(id, tarefa);
-  
 }
 
 async function deletarTarefa(id) {
@@ -56,43 +88,12 @@ async function deletarTarefa(id) {
   return resultado.affectedRows > 0;
 }
 
-function validarTarefa(dados, completo) {
-  if (!dados) return "Envie os dados da tarefa em JSON";
-  if (completo && !dados.titulo) return "O titulo e obrigatorio";
-  if (completo && !dados.prioridade) return "A prioridade e obrigatoria";
-  if (completo && !dados.status) return "O status e obrigatorio";
-  if (
-    dados.prioridade !== undefined &&
-    !PRIORIDADES.includes(dados.prioridade)
-  ) {
-    return "A prioridade deve ser baixa, media ou alta";
-  }
-  if (dados.status !== undefined && !STATUS.includes(dados.status)) {
-    return "O status deve ser a_fazer, fazendo ou feita";
-  }
-  return null;
-}
-
-
 module.exports = {
+  validarTarefa,
   listarTarefas,
   buscarTarefaPorId,
   criarTarefa,
   atualizarTarefa,
   atualizarParcialTarefa,
   deletarTarefa,
-  validarTarefa,
 };
-
- // 1. JOIN no listarTarefas:
-const [linhas] = await db.query(
- "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN 
-categorias ON tarefas.categoria_id = categorias.id"
-);
-// 2. JOIN no buscarTarefaPorId (atenção ao WHERE tarefas.id = ?):
-const [linhas] = await db.query(
- "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN
-categorias ON tarefas.categoria_id = categorias.id WHERE tarefas.id = ?",
- 
-);
-[id]
