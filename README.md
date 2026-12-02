@@ -10,6 +10,7 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 2. Copie o arquivo `.env.example` para `.env` e coloque a senha do seu MySQL.
 3. No MySQL Workbench, abra e rode o arquivo `src/database/todo.sql` (raio ⚡).
 4. `npm run dev` → o terminal mostra `Conectado ao MySQL!`.
+(doc/rundev.png)
 5. Para conferir a API, em outro terminal: `npm run conferir`.
 
 ## Endpoints
