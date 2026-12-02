@@ -54,7 +54,7 @@ async function atualizarParcial(req, res) {
 
 async function deletar(req, res) {
   const deletou = await tarefaService.deletarTarefa(req.params.id);
-  if (!deletou) {
+  if (!apagou) {
     res.status(404).json({ erro: "Tarefa nao encontrada" });
     return;
   }
