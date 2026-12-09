@@ -1,7 +1,7 @@
 const { db } = require("../config/db");
 
 function validarTarefa(dados, obrigatorio = true) {
-  if (!dados) return "Os dados sao obrigatorios";
+  if (!dados) return "Envie os dados da tarefa em JSON";
 
   if (obrigatorio) {
     if (!dados.titulo) return "O titulo e obrigatorio";
@@ -11,12 +11,12 @@ function validarTarefa(dados, obrigatorio = true) {
 
   const prioridadesValidas = ["baixa", "media", "alta"];
   if (dados.prioridade !== undefined && !prioridadesValidas.includes(dados.prioridade)) {
-    return "Prioridade invalida (use: baixa, media ou alta)";
+    return "A prioridade deve ser baixa, media ou alta";
   }
 
   const statusValidos = ["a_fazer", "fazendo", "feita"];
   if (dados.status !== undefined && !statusValidos.includes(dados.status)) {
-    return "Status invalido (use: a_fazer, fazendo ou feita)";
+    return "O status deve ser a_fazer, fazendo ou feita";
   }
 
   return null;
@@ -57,7 +57,7 @@ async function buscarTarefaPorId(id) {
 async function criarTarefa(dados) {
   const [resultado] = await db.query(
     "INSERT INTO tarefas (titulo, prioridade, status, categoria_id) VALUES (?, ?, ?, ?)",
-    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id || null]
+    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id ?? null]
   );
   return await buscarTarefaPorId(resultado.insertId);
 }
@@ -65,7 +65,7 @@ async function criarTarefa(dados) {
 async function atualizarTarefa(id, dados) {
   const [resultado] = await db.query(
     "UPDATE tarefas SET titulo = ?, prioridade = ?, status = ?, categoria_id = ? WHERE id = ?",
-    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id || null, id]
+    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id ?? null, id]
   );
   if (resultado.affectedRows === 0) return null;
   return await buscarTarefaPorId(id);
