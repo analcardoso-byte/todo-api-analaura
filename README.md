@@ -24,13 +24,15 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 | GET | `/tarefas` | Lista todas as tarefas cadastradas | 200 |
 | GET | `/tarefas/:id` | Busca uma tarefa específica pelo ID | 200 |
 | POST | `/tarefas` | Cria uma nova tarefa | 201 |
-| PUT | `/tarefas/:id` | Atualiza os dados de uma tarefa existente | 200 |
-| DELETE | `/tarefas/:id` | Remove uma tarefa pelo ID | 200 |
+| PUT | `/tarefas/:id` | Atualiza todos os dados de uma tarefa existente | 200 |
+| PATCH | `/tarefas/:id` | Atualiza parcialmente os dados de uma tarefa existente | 200 |
+| DELETE | `/tarefas/:id` | Remove uma tarefa pelo ID | 204 |
 | GET | `/categorias` | Lista todas as categorias cadastradas | 200 |
 | GET | `/categorias/:id` | Busca uma categoria específica pelo ID | 200 |
 | POST | `/categorias` | Cria uma nova categoria | 201 |
 | PUT | `/categorias/:id` | Atualiza os dados de uma categoria existente | 200 |
-| DELETE | `/categorias/:id` | Remove uma categoria pelo ID | 200 |
+| PATCH | `/categorias/:id` | Atualiza parcialmente os dados de uma categoria existente | 200 |
+| DELETE | `/categorias/:id` | Remove uma categoria pelo ID | 204 |
 
 
 ## Diagrama de classes
@@ -69,5 +71,5 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 ## Reflexão final
 
 - **O que aprendi:** Aprendi novos comandos no github e novas formas de tipos de erros, e de códigos.
-- **O que foi mais difícil:** Adicionar os códigos sem conseguir conferir o que se estava certo ou errado, e ão conseguir fazer cada passo a passo com o github.
+- **O que foi mais difícil:** Adicionar os códigos sem conseguir conferir o que estava certo ou errado, e não conseguir fazer cada passo a passo com o github.
 - **O que eu faria diferente:** nada.
